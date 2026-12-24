@@ -1,6 +1,5 @@
 
-set -gx PATH ~/bin ~/.local/bin /usr/local/bin /usr/local/zfs/bin $PATH
-# └── new dir here ──┘  └── then append the existing PATH
+fish_add_path ~/.local/bin ~/bin
 fish_add_path /opt/homebrew/bin
 
 #set -gx PATH /opt/homebrew/bin $PATH
@@ -8,6 +7,8 @@ set -gx EDITOR nvim
 
 # not set by default on mac os
 set -x XDG_CONFIG_HOME "$HOME/.config"
+
+set -gx OLLAMA_CONTEXT_LENGTH 32768
 
 fish_add_path /usr/local/zfs/bin
 
@@ -30,10 +31,6 @@ abbr -a gpm  'git push origin master'
 abbr -a gpmu 'git push -u origin master'
 
 abbr -a gp  'git push'
-
-# Added by LM Studio CLI (lms)
-set -gx PATH $PATH /Users/Rob/.cache/lm-studio/bin
-# End of LM Studio CLI section
 
 
 function ls
@@ -70,8 +67,3 @@ set fish_prompt_pwd_dir_length 0
 alias cdmem="cd ~/.claude/projects/-Users-Rob"
 alias cdcodemem="cd ~/.claude/projects/-Users-Rob-Code-Claude"
 
-# Added by LM Studio CLI (lms)
-set -gx PATH $PATH /Users/Rob/.lmstudio/bin
-# End of LM Studio CLI section
-
-export PATH="$HOME/.local/bin:$PATH"
